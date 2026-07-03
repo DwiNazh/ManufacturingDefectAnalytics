@@ -1,0 +1,11 @@
+productionvolume,downtimepercentage,defectrate,maintenancehours,defectstatus_label
+299,4.9976,4.3157,11,Low Defect
+808,4.9974,4.241,15,High Defect
+686,4.9962,2.2428,21,High Defect
+905,4.9961,0.8127,19,High Defect
+269,4.9947,3.4502,7,High Defect
+216,4.9939,2.0023,1,Low Defect
+900,4.9918,2.1735,12,High Defect
+319,4.9908,2.9491,3,High Defect
+119,4.9902,4.4374,5,High Defect
+751,4.9901,4.8629,10,High Defect

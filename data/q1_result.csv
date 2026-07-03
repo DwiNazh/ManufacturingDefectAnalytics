@@ -1,3 +1,3 @@
-defectstatus,avg_defect_rate,avg_quality_score,jumlah_record
-0,2.0103,85.4424,517
-1,2.8894,79.1265,2723
+defectstatus,defectstatus_label,avg_defect_rate,avg_quality_score,jumlah_record
+0,Low Defect,2.0103,85.4424,517
+1,High Defect,2.8894,79.1265,2723
