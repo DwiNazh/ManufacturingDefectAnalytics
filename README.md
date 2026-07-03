@@ -60,10 +60,11 @@ Project ini membangun alur analisis data manufaktur dari raw CSV hingga dashboar
 ManufacturingDefectAnalytics/
 ├── data/
 │   ├── manufacturing_defect_dataset.csv   ← raw dataset
-│   ├── manufacturing_clean.csv            ← output cleaning
-│   ├── q1_result.csv                      ← hasil query 1
-│   ├── q2_result.csv                      ← hasil query 2
-│   └── q4_result.csv                      ← hasil query 4
+│   ├── manufacturing_clean.csv            ← output cleaning (19 kolom)
+│   ├── q1_result.csv                      ← hasil query 1 (dengan label)
+│   ├── q2_result.csv                      ← hasil query 2 (sorted)
+│   ├── q3_result.csv                      ← hasil query 3 (Top 10 Downtime)
+│   └── q4_result.csv                      ← hasil query 4 (dengan label)
 ├── sql/
 │   ├── manufacturing.db                   ← SQLite database
 │   ├── query1.sql
@@ -71,14 +72,23 @@ ManufacturingDefectAnalytics/
 │   ├── query3.sql
 │   └── query4.sql
 ├── python/
-│   ├── cleaning.py                        ← data cleaning + SQL import + query runner
-│   └── export_for_powerbi.py              ← ekspor query results ke CSV
+│   ├── cleaning.py                        ← data cleaning + SQL import
+│   └── export_for_powerbi.py              ← ekspor 5 CSV (updated)
 ├── powerbi/
+│   ├── m_queries/                         ← M Query scripts (Power Query)
+│   │   ├── manufacturing_clean.m
+│   │   ├── q1_result.m
+│   │   ├── q2_result.m
+│   │   ├── q3_result.m
+│   │   └── q4_result.m
+│   ├── dax_measures.md                    ← 10 DAX measures siap pakai
+│   ├── setup_powerbi.py                   ← script setup otomatis
 │   ├── ManufacturingDashboard.pbix        ← dashboard Power BI
-│   └── POWERBI_GUIDE.md                   ← panduan step-by-step Power BI
+│   └── POWERBI_GUIDE.md                   ← panduan step-by-step (updated)
 ├── images/
+│   ├── dashboard_mockup.png               ← referensi visual dashboard
 │   └── dashboard.png                      ← screenshot dashboard
-├── IMPLEMENTATION.md                      ← rencana implementasi lengkap
+├── IMPLEMENTATION.md
 └── README.md
 ```
 
@@ -185,19 +195,27 @@ Buka `powerbi/ManufacturingDashboard.pbix` di Power BI Desktop.
 
 ## Dashboard Preview
 
-![Manufacturing Defect Analytics Dashboard](images/dashboard.png)
+![Dashboard Mockup](images/dashboard_mockup.png)
+
+> 📝 *Screenshot dashboard aktual akan tersedia setelah file `.pbix` selesai dibuat di Power BI Desktop.*
+> Jalankan `python powerbi/setup_powerbi.py` untuk panduan step-by-step interaktif.
 
 ---
 
 ## Deliverables
 
-- [x] `data/manufacturing_clean.csv` — dataset bersih (3.240 baris, 17 kolom)
+- [x] `data/manufacturing_clean.csv` — dataset bersih (3.240 baris, 19 kolom)
 - [x] `sql/manufacturing.db` — SQLite database siap query
 - [x] 4 file SQL query (`query1.sql` – `query4.sql`)
 - [x] 3 insight numerik dengan angka konkret
 - [x] 1 rekomendasi berbasis insight
-- [ ] `powerbi/ManufacturingDashboard.pbix` — dashboard interaktif *(in progress)*
-- [ ] `images/dashboard.png` — screenshot dashboard *(in progress)*
+- [x] `data/q1_result.csv`, `q2_result.csv`, `q3_result.csv`, `q4_result.csv` — 4 CSV hasil query
+- [x] `powerbi/m_queries/` — 5 M Query scripts siap pakai di Power Query
+- [x] `powerbi/dax_measures.md` — 10 DAX measures dengan formula
+- [x] `powerbi/setup_powerbi.py` — script setup otomatis
+- [x] `images/dashboard_mockup.png` — referensi visual dashboard
+- [ ] `powerbi/ManufacturingDashboard.pbix` — dashboard interaktif *(langkah manual di Power BI Desktop)*
+- [ ] `images/dashboard.png` — screenshot dashboard *(setelah PBIX selesai)*
 
 ---
 
